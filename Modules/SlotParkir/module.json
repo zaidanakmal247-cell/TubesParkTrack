@@ -1,0 +1,11 @@
+{
+    "name": "SlotParkir",
+    "alias": "slotparkir",
+    "description": "Modul denah real-time dan manajemen slot parkir (UC-03)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SlotParkir\\Providers\\SlotParkirServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,17 @@
+{
+    "name": "parktrack/slotparkir",
+    "description": "Modul SlotParkir HMVC ParkTrack",
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\SlotParkir\\": "app/",
+            "Modules\\SlotParkir\\Database\\Factories\\": "database/factories/",
+            "Modules\\SlotParkir\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

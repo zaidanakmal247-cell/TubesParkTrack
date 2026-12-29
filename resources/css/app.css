@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+@source '../../Modules/*/resources/js/**/*.vue';
+
+:root {
+    --pt-canvas: #EFEFED;
+    --pt-surface: #FFFFFF;
+    --pt-surface-alt: #F6F6F4;
+    --pt-line: #D8D8D3;
+    --pt-ink: #181A1B;
+    --pt-muted: #5C6066;
+    --pt-brand: #0E4D64;
+    --pt-brand-hover: #0A3A4C;
+    --pt-brand-soft: #E6F1F5;
+    --pt-brand-line: #B5D5E0;
+}
+
+.dark {
+    --pt-canvas: #14171A;
+    --pt-surface: #1D2126;
+    --pt-surface-alt: #242A30;
+    --pt-line: #2E353D;
+    --pt-ink: #F1F3F5;
+    --pt-muted: #9CA3AF;
+    --pt-brand: #2A8FA8;
+    --pt-brand-hover: #36A3BE;
+    --pt-brand-soft: #17303A;
+    --pt-brand-line: #245061;
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-canvas: var(--pt-canvas);
+    --color-surface: var(--pt-surface);
+    --color-surface-alt: var(--pt-surface-alt);
+    --color-line: var(--pt-line);
+    --color-ink: var(--pt-ink);
+    --color-muted: var(--pt-muted);
+    --color-brand: var(--pt-brand);
+    --color-brand-hover: var(--pt-brand-hover);
+    --color-brand-soft: var(--pt-brand-soft);
+    --color-brand-line: var(--pt-brand-line);
+}
+
+@layer base {
+    body {
+        background-color: var(--pt-canvas);
+        color: var(--pt-ink);
+    }
+
+    select option {
+        background-color: var(--pt-surface);
+        color: var(--pt-ink);
+    }
+
+    button:not(:disabled),
+    a {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--pt-brand);
+        outline-offset: 2px;
+    }
+}

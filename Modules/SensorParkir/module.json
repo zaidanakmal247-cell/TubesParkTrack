@@ -1,0 +1,11 @@
+{
+    "name": "SensorParkir",
+    "alias": "sensorparkir",
+    "description": "Modul API dan simulator sensor parkir real-time (UC-09)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SensorParkir\\Providers\\SensorParkirServiceProvider"
+    ],
+    "files": []
+}

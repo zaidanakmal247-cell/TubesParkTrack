@@ -1,0 +1,17 @@
+{
+    "name": "parktrack/sensorparkir",
+    "description": "Modul SensorParkir HMVC ParkTrack",
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\SensorParkir\\": "app/",
+            "Modules\\SensorParkir\\Database\\Factories\\": "database/factories/",
+            "Modules\\SensorParkir\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}
