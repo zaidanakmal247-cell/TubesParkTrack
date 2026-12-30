@@ -1,0 +1,9 @@
+{
+    "name": "parktrack/cekdenda",
+    "description": "Modul data pemeriksaan dan riwayat denda pelanggaran (UC-11)",
+    "autoload": {
+        "psr-4": {
+            "Modules\\CekDenda\\": "app/"
+        }
+    }
+}

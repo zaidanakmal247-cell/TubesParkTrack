@@ -1,5 +1,9 @@
 {
     "Auth": true,
+    "CekDenda": true,
+    "CheckoutParkir": true,
+    "KelolaDenda": true,
+    "PembayaranDenda": true,
     "SlotParkir": true,
     "SensorParkir": true
 }

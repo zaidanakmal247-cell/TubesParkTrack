@@ -6,6 +6,12 @@ use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\CekDenda\Models\Denda;
+use Modules\CekDenda\Models\PelanggaranParkir;
+use Modules\CheckoutParkir\Models\PembayaranParkir;
+use Modules\CheckoutParkir\Models\TiketParkir;
+use Modules\PembayaranDenda\Models\PembayaranDenda;
 
 class User extends Authenticatable
 {
@@ -66,5 +72,30 @@ class User extends Authenticatable
         }
 
         return false;
+    }
+
+    public function tiketParkir(): HasMany
+    {
+        return $this->hasMany(TiketParkir::class);
+    }
+
+    public function pelanggaranParkir(): HasMany
+    {
+        return $this->hasMany(PelanggaranParkir::class);
+    }
+
+    public function denda(): HasMany
+    {
+        return $this->hasMany(Denda::class);
+    }
+
+    public function pembayaranParkir(): HasMany
+    {
+        return $this->hasMany(PembayaranParkir::class);
+    }
+
+    public function pembayaranDenda(): HasMany
+    {
+        return $this->hasMany(PembayaranDenda::class);
     }
 }

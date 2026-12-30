@@ -4,9 +4,11 @@ import {
     AlertTriangle,
     CheckCircle2,
     Clock,
+    CreditCard,
     Map,
     MapPin,
     Radio,
+    ReceiptText,
     Settings2,
     SquareParking,
 } from 'lucide-vue-next';
@@ -86,6 +88,30 @@ const subtitle = computed(() =>
                     >
                         <Radio class="h-4 w-4" />
                         <span>Sensor Parkir</span>
+                    </Link>
+                    <Link
+                        v-if="isPetugas"
+                        href="/kelola-denda"
+                        class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-black/40 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black/60"
+                    >
+                        <ReceiptText class="h-4 w-4" />
+                        <span>Kelola Jenis Denda</span>
+                    </Link>
+                    <Link
+                        v-else
+                        href="/checkout-parkir"
+                        class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-black/40 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black/60"
+                    >
+                        <CreditCard class="h-4 w-4" />
+                        <span>Check-out & Bayar</span>
+                    </Link>
+                    <Link
+                        v-if="!isPetugas"
+                        href="/denda-pelanggaran"
+                        class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-black/40 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black/60"
+                    >
+                        <ReceiptText class="h-4 w-4" />
+                        <span>Denda Pelanggaran</span>
                     </Link>
                 </div>
             </div>

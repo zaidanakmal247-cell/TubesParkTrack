@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\CheckoutParkir\Models\TiketParkir;
 use Modules\SensorParkir\Models\SensorParkir;
 
 class SlotParkir extends Model
@@ -35,6 +37,11 @@ class SlotParkir extends Model
     public function sensor(): HasOne
     {
         return $this->hasOne(SensorParkir::class, 'slot_parkir_id');
+    }
+
+    public function tiketParkir(): HasMany
+    {
+        return $this->hasMany(TiketParkir::class);
     }
 
     public function scopeCari(Builder $query, string $kataKunci): Builder

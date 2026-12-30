@@ -1,0 +1,9 @@
+{
+    "name": "parktrack/pembayarandenda",
+    "description": "Modul data pembayaran denda pelanggaran (UC-12)",
+    "autoload": {
+        "psr-4": {
+            "Modules\\PembayaranDenda\\": "app/"
+        }
+    }
+}

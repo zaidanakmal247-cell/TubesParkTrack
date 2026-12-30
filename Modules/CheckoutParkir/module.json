@@ -1,0 +1,11 @@
+{
+    "name": "CheckoutParkir",
+    "alias": "checkoutparkir",
+    "description": "Data sesi tiket parkir dan pembayaran check-out (UC-10)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CheckoutParkir\\Providers\\CheckoutParkirServiceProvider"
+    ],
+    "files": []
+}

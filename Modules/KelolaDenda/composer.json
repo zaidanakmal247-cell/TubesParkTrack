@@ -1,0 +1,9 @@
+{
+    "name": "parktrack/keloladenda",
+    "description": "Modul data jenis pelanggaran dan nominal denda (UC-14)",
+    "autoload": {
+        "psr-4": {
+            "Modules\\KelolaDenda\\": "app/"
+        }
+    }
+}

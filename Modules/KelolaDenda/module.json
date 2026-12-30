@@ -1,0 +1,11 @@
+{
+    "name": "KelolaDenda",
+    "alias": "keloladenda",
+    "description": "Data referensi pelanggaran dan nominal denda (UC-14)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\KelolaDenda\\Providers\\KelolaDendaServiceProvider"
+    ],
+    "files": []
+}

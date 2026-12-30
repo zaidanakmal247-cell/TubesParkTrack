@@ -1,0 +1,11 @@
+{
+    "name": "CekDenda",
+    "alias": "cekdenda",
+    "description": "Data riwayat pelanggaran dan denda pengendara (UC-11)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CekDenda\\Providers\\CekDendaServiceProvider"
+    ],
+    "files": []
+}

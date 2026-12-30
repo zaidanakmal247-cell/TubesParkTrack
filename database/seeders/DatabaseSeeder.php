@@ -88,5 +88,9 @@ class DatabaseSeeder extends Seeder
                 );
             }
         }
+
+        if (app()->environment('local')) {
+            $this->call(CheckoutDemoSeeder::class);
+        }
     }
 }

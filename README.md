@@ -9,7 +9,7 @@ Proyek ini adalah base aplikasi web **ParkTrack** (Sistem Pengarahan dan Reserva
 | **Mohamad Rifki Aunur Rahman** | 707012530008 | `Modules/Auth` (UC-01, UC-02), `Modules/SlotParkir` (UC-03), `Modules/SensorParkir` (UC-09) | **Selesai** |
 | **Vanny Dwi Akhilla Putri** | 707012500045 | Reservasi, Tiket QR, Check-in QR, Detail Akun (UC-04, UC-05, UC-06, UC-16) | Siap ditambah |
 | **Danny Iqbal Putra Ramadan** | 707012500051 | Check-in Non-Reservasi, Layar Gerbang, Pengaduan (UC-07, UC-08, UC-13, UC-15) | Siap ditambah |
-| **Akmal Zaidan** | 707012500043 | Check-out & Bayar, Denda Pelanggaran (UC-10, UC-11, UC-12, UC-14) | Siap ditambah |
+| **Akmal Zaidan** | 707012500043 | Check-out & Bayar, Denda Pelanggaran (UC-10, UC-11, UC-12, UC-14) | UC-10, UC-11, UC-12, UC-14 tersedia |
 
 ## Akun Awal (Seeder)
 
@@ -87,3 +87,16 @@ Semua endpoint API sensor wajib menyertakan header `X-Sensor-Key` (sesuai nilai 
     "keterangan": "Sinyal sensor timeout"
 }
 ```
+
+## Model Data Empat Use Case Pembayaran dan Denda
+
+Model dan migrasi data dipisahkan ke empat modul HMVC:
+
+- `CheckoutParkir` (UC-10): sesi `TiketParkir`, transaksi `PembayaranParkir`, serta halaman check-out untuk pengendara.
+- `CekDenda` (UC-11): halaman riwayat `PelanggaranParkir` serta tagihan `Denda` per pengendara.
+- `PembayaranDenda` (UC-12): halaman pembayaran, status denda diperbarui saat simulasi berhasil, dan bukti transaksi tersimpan.
+- `KelolaDenda` (UC-14): katalog `JenisPelanggaran` dan nominal denda, dengan daftar, pencarian, tambah, ubah, dan aktivasi/nonaktivasi oleh Petugas.
+
+Nominal pada tagihan denda disimpan sebagai snapshot agar perubahan nominal katalog tidak mengubah tagihan lama. Jenis pelanggaran yang sudah digunakan tidak dihapus permanen; Petugas dapat menonaktifkannya agar tidak digunakan untuk denda baru. UC-10 dan UC-12 memakai simulasi pembayaran lokal; tidak ada transaksi uang sungguhan.
+
+Untuk mencoba UC-10 secara lokal, login sebagai `user@gmail.com` dan buka menu **Check-out & Bayar**. Jika tiket demo belum ada, jalankan `php artisan db:seed --class=CheckoutDemoSeeder`, lalu cari tiket `DEMO-UC10-001`. Pilih hasil simulasi berhasil atau gagal; simulasi tidak memproses uang sungguhan.

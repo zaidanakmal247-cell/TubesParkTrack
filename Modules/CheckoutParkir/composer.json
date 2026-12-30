@@ -1,0 +1,9 @@
+{
+    "name": "parktrack/checkoutparkir",
+    "description": "Modul data check-out dan pembayaran parkir (UC-10)",
+    "autoload": {
+        "psr-4": {
+            "Modules\\CheckoutParkir\\": "app/"
+        }
+    }
+}

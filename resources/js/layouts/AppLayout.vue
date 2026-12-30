@@ -6,6 +6,8 @@ import {
     Map,
     Menu,
     Radio,
+    CreditCard,
+    ReceiptText,
     Settings2,
     User,
     X,
@@ -57,12 +59,30 @@ const menuItems = computed(() => {
                 match: (url) => url.startsWith('/slot-parkir'),
             },
             {
+                label: 'Kelola Jenis Denda',
+                href: '/kelola-denda',
+                icon: ReceiptText,
+                match: (url) => url.startsWith('/kelola-denda'),
+            },
+            {
                 label: 'Sensor Parkir',
                 href: '/sensor-parkir',
                 icon: Radio,
                 match: (url) => url.startsWith('/sensor-parkir'),
             },
         );
+    } else {
+        items.push({
+            label: 'Check-out & Bayar',
+            href: '/checkout-parkir',
+            icon: CreditCard,
+            match: (url) => url.startsWith('/checkout-parkir'),
+        }, {
+            label: 'Denda Pelanggaran',
+            href: '/denda-pelanggaran',
+            icon: ReceiptText,
+            match: (url) => url.startsWith('/denda-pelanggaran'),
+        });
     }
 
     items.push({
